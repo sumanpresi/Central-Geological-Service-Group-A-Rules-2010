@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Central Geological Service Group 'A' Rules, 2010 - Interactive Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .search-bar {
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            border: 2px solid #667eea;
+            border-radius: 30px;
+            font-size: 1em;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .search-bar input:focus {
+            border-color: #764ba2;
+            box-shadow: 0 0 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #667eea;
+            font-size: 1.2em;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 12px 25px;
+            background: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.95em;
+            font-weight: 600;
+            color: #667eea;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .content-area {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            min-height: 500px;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        h3 {
+            color: #764ba2;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin: 5px 5px 5px 0;
+        }
+
+        .badge-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .badge-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .badge-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .badge-info {
+            background: #17a2b8;
+            color: white;
+        }
+
+        .grade-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+
+        .grade-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .stat-label {
+            font-size: 1em;
+            opacity: 0.9;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            margin: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: #667eea;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding-left: 20px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -36px;
+            top: 5px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #667eea;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #667eea;
+        }
+
+        .accordion {
+            margin: 20px 0;
+        }
+
+        .accordion-item {
+            margin-bottom: 10px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .accordion-header {
+            background: #667eea;
+            color: white;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .accordion-header:hover {
+            background: #764ba2;
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: white;
+        }
+
+        .accordion-content.active {
+            max-height: 2000px;
+        }
+
+        .accordion-body {
+            padding: 20px;
+        }
+
+        .arrow {
+            transition: transform 0.3s;
+        }
+
+        .arrow.rotate {
+            transform: rotate(180deg);
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .tab {
+                width: 100%;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .promotion-path {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .promotion-step {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            border-left: 4px solid #667eea;
+            position: relative;
+        }
+
+        .promotion-step::after {
+            content: '↓';
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.5em;
+            color: #667eea;
+        }
+
+        .promotion-step:last-child::after {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Central Geological Service Group 'A' Rules, 2010</h1>
+            <p class="subtitle">Interactive Dashboard for GSI Personnel</p>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search rules, posts, qualifications...">
+                <span class="search-icon">🔍</span>
+            </div>
+        </header>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showSection('overview')">📊 Overview</button>
+            <button class="tab" onclick="showSection('posts')">👥 Posts & Grades</button>
+            <button class="tab" onclick="showSection('recruitment')">📝 Recruitment</button>
+            <button class="tab" onclick="showSection('promotion')">⬆️ Promotion</button>
+            <button class="tab" onclick="showSection('examination')">📚 Examination</button>
+            <button class="tab" onclick="showSection('service')">⚙️ Service Conditions</button>
+            <button class="tab" onclick="showSection('committees')">🏛️ Committees</button>
+        </div>
+
+        <div class="content-area">
+            <!-- Overview Section -->
+            <div id="overview" class="section active">
+                <h2>📊 Rules Overview</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Post Categories</div>
+                        <div class="stat-number">6</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Total Sanctioned Strength</div>
+                        <div class="stat-number">2,401</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Direct Recruitment</div>
+                        <div class="stat-number">75%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Promotion</div>
+                        <div class="stat-number">25%</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>🎯 Key Features</h4>
+                    <ul>
+                        <li><strong>Effective Date:</strong> Published in Official Gazette (2010)</li>
+                        <li><strong>Supersedes:</strong> GSI Recruitment Rules 1967 and 2002</li>
+                        <li><strong>Authority:</strong> Article 309 of the Constitution of India</li>
+                        <li><strong>Controlling Authority:</strong> Central Government, Ministry of Mines</li>
+                        <li><strong>Commission:</strong> Union Public Service Commission (UPSC)</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <strong>📌 Important:</strong> These rules govern the Geology stream of the Geological Survey of India, constituting the Ministry of Mines, Central Geological Service Group 'A'.
+                </div>
+
+                <h3>Key Definitions</h3>
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>Commission</span>
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                The Union Public Service Commission (UPSC)
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>Controlling Authority</span>
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                The Central Government in the Ministry of Mines
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>Regular Service</span>
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                The period of service in a grade rendered after appointment on a regular basis, including periods taken into account for seniority and periods during which an officer would have held a duty post but for being on leave or otherwise unavailable.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>Examination</span>
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                The Geologists' Examination conducted by UPSC for recruitment to the Service in GSI
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Posts & Grades Section -->
+            <div id="posts" class="section">
+                <h2>👥 Posts & Grades Structure</h2>
+                
+                <div class="info-box">
+                    <strong>Total Sanctioned Strength:</strong> 2,401 posts across 6 grade levels
+                </div>
+
+                <h3>Grade Hierarchy (Top to Bottom)</h3>
+                
+                <div class="grade-card">
+                    <h4>1. Higher Administrative Grade (HAG)</h4>
+                    <strong>Post:</strong> Additional Director General (Geology)<br>
+                    <strong>Sanctioned Strength:</strong> 2<br>
+                    <strong>Pay Scale:</strong> HAG Rs. 67,000-79,000/-<br>
+                    <span class="badge badge-success">Apex Level</span>
+                </div>
+
+                <div class="grade-card">
+                    <h4>2. Senior Administrative Grade (SAG)</h4>
+                    <strong>Post:</strong> Deputy Director General (Geology)<br>
+                    <strong>Sanctioned Strength:</strong> 30<br>
+                    <strong>Pay Band:</strong> PB-4 Rs. 37,400-67,000/- + GP Rs. 10,000/-<br>
+                    <span class="badge badge-info">Senior Management</span>
+                </div>
+
+                <div class="grade-card">
+                    <h4>3. Non-Functional Selection Grade (JAG-NFSG)</h4>
+                    <strong>Post:</strong> Director (Geology)<br>
+                    <strong>Sanctioned Strength:</strong> Up to 30% of senior duty posts<br>
+                    <strong>Pay Band:</strong> PB-4 Rs. 37,400-67,000/- + GP Rs. 8,700/-<br>
+                    <span class="badge badge-info">Selection Grade</span>
+                </div>
+
+                <div class="grade-card">
+                    <h4>4. Junior Administrative Grade (JAG)</h4>
+                    <strong>Post:</strong> Superintending Geologist<br>
+                    <strong>Sanctioned Strength:</strong> 314<br>
+                    <strong>Pay Band:</strong> PB-3 Rs. 15,600-39,100/- + GP Rs. 7,600/-<br>
+                    <span class="badge badge-primary">Middle Management</span>
+                </div>
+
+                <div class="grade-card">
+                    <h4>5. Senior Time Scale (STS)</h4>
+                    <strong>Post:</strong> Senior Geologist<br>
+                    <strong>Sanctioned Strength:</strong> 751<br>
+                    <strong>Pay Band:</strong> PB-3 Rs. 15,600-39,100/- + GP Rs. 6,600/-<br>
+                    <span class="badge badge-primary">Senior Technical</span>
+                </div>
+
+                <div class="grade-card">
+                    <h4>6. Junior Time Scale (JTS) - Entry Level</h4>
+                    <strong>Post:</strong> Geologist<br>
+                    <strong>Sanctioned Strength:</strong> 1,304<br>
+                    <strong>Pay Band:</strong> PB-3 Rs. 15,600-39,100/- + GP Rs. 5,400/-<br>
+                    <span class="badge badge-secondary">Entry Level</span>
+                </div>
+
+                <div class="warning-box">
+                    <strong>⚠️ Note:</strong> Combined strength of Senior Time Scale (751) and Junior Time Scale (1304) posts is 2,055.
+                </div>
+
+                <h3>📊 Post Distribution Analysis</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Grade</th>
+                            <th>Posts</th>
+                            <th>Percentage</th>
+                            <th>Pay Band</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>HAG</td>
+                            <td>2</td>
+                            <td>0.08%</td>
+                            <td>Rs. 67,000-79,000</td>
+                        </tr>
+                        <tr>
+                            <td>SAG</td>
+                            <td>30</td>
+                            <td>1.25%</td>
+                            <td>PB-4 + GP 10,000</td>
+                        </tr>
+                        <tr>
+                            <td>JAG-NFSG</td>
+                            <td>Variable (30%)</td>
+                            <td>~10%</td>
+                            <td>PB-4 + GP 8,700</td>
+                        </tr>
+                        <tr>
+                            <td>JAG</td>
+                            <td>314</td>
+                            <td>13.08%</td>
+                            <td>PB-3 + GP 7,600</td>
+                        </tr>
+                        <tr>
+                            <td>STS</td>
+                            <td>751</td>
+                            <td>31.28%</td>
+                            <td>PB-3 + GP 6,600</td>
+                        </tr>
+                        <tr>
+                            <td>JTS</td>
+                            <td>1,304</td>
+                            <td>54.31%</td>
+                            <td>PB-3 + GP 5,400</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Recruitment Section -->
+            <div id="recruitment" class="section">
+                <h2>📝 Recruitment Methods</h2>
+
+                <div class="card">
+                    <h4>Entry Level: Geologist (Junior Time Scale)</h4>
+                    <div style="display: flex; gap: 20px; margin-top: 15px;">
+                        <div style="flex: 1; background: #667eea; color: white; padding: 20px; border-radius: 10px; text-align: center;">
+                            <div style="font-size: 2em; font-weight: bold;">75%</div>
+                            <div>Direct Recruitment</div>
+                            <div style="font-size: 0.9em; margin-top: 10px;">Through UPSC Examination</div>
+                        </div>
+                        <div style="flex: 1; background: #764ba2; color: white; padding: 20px; border-radius: 10px; text-align: center;">
+                            <div style="font-size: 2em; font-weight: bold;">25%</div>
+                            <div>Promotion/Deputation</div>
+                            <div style="font-size: 0.9em; margin-top: 10px;">From feeder cadre</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Direct Recruitment Requirements</h3>
+                <div class="card">
+                    <h4>🎓 Educational Qualification</h4>
+                    <p><strong>Master's degree</strong> in any of the following disciplines from a recognized University:</p>
+                    <ul>
+                        <li>Geological Science</li>
+                        <li>Geology</li>
+                        <li>Applied Geology</li>
+                        <li>Geo-Exploration</li>
+                        <li>Mineral Exploration</li>
+                        <li>Engineering Geology</li>
+                        <li>Marine Geology</li>
+                        <li>Earth Science and Resource Management</li>
+                        <li>Oceanography and Coastal Areas Studies</li>
+                        <li>Petroleum Geosciences</li>
+                        <li>Geochemistry</li>
+                    </ul>
+                    <div class="info-box" style="margin-top: 15px;">
+                        <strong>Note:</strong> Master's degree means a postgraduate degree or diploma of minimum 2 years duration after graduation, whether integrated or otherwise.
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>📅 Age Limit</h4>
+                    <ul>
+                        <li><strong>Minimum Age:</strong> 21 years</li>
+                        <li><strong>Maximum Age:</strong> 32 years</li>
+                        <li><strong>Reference Date:</strong> 1st January of examination year</li>
+                        <li><strong>Relaxation:</strong> As per Government orders for SC/ST/OBC and other special categories</li>
+                    </ul>
+                </div>
+
+                <h3>Promotion Recruitment (25%)</h3>
+                <div class="card">
+                    <h4>Feeder Category: Assistant Geologist, Grade-I</h4>
+                    <ul>
+                        <li><strong>Service Required:</strong> 2 years regular service</li>
+                        <li><strong>Grade:</strong> Group-B Gazetted</li>
+                        <li><strong>Pay Band:</strong> PB-2 Rs. 9,300-34,800/- + GP Rs. 4,800/-</li>
+                        <li><strong>Educational Qualification:</strong> Same as direct recruitment</li>
+                    </ul>
+                </div>
+
+                <h3>Deputation Option (Failing Promotion)</h3>
+                <div class="card">
+                    <h4>Eligibility for Deputation</h4>
+                    <p>Officers from Central/State Government, PSUs, Universities, Research Institutes, Autonomous bodies:</p>
+                    
+                    <h4 style="margin-top: 15px;">Service Requirements (Any of the following):</h4>
+                    <ul>
+                        <li>Holding analogous post on regular basis, OR</li>
+                        <li>2 years in PB-2 + GP Rs. 4,800/- or equivalent, OR</li>
+                        <li>3 years in PB-2 + GP Rs. 4,600/- or equivalent, OR</li>
+                        <li>8 years in PB-2 + GP Rs. 4,200/- or equivalent</li>
+                    </ul>
+
+                    <h4 style="margin-top: 15px;">Experience Required:</h4>
+                    <p>3 years of experience in:</p>
+                    <ul>
+                        <li>Geological Mapping, OR</li>
+                        <li>Mineral Exploration/Prospecting, OR</li>
+                        <li>Work in Geological Laboratories (Petrology, Geochronology, Isotope Geology, Palaeontology, Geotechnical)</li>
+                    </ul>
+
+                    <div class="warning-box" style="margin-top: 15px;">
+                        <strong>Important Notes:</strong>
+                        <ul>
+                            <li>Departmental officers eligible for promotion cannot apply for deputation</li>
+                            <li>Maximum deputation period: 3 years (including previous ex-cadre postings)</li>
+                            <li>Maximum age: 56 years on application closing date</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Promotion Section -->
+            <div id="promotion" class="section">
+                <h2>⬆️ Promotion Pathways</h2>
+
+                <div class="info-box">
+                    <strong>Eligibility Date:</strong> 1st January of the year for which vacancies pertain determines eligibility for promotion
+                </div>
+
+                <h3>Complete Promotion Hierarchy</h3>
+                
+                <div class="promotion-path">
+                    <div class="promotion-step">
+                        <h4>Additional Director General (HAG)</h4>
+                        <p><strong>Method:</strong> Promotion (Selection)</p>
+                        <p><strong>From:</strong> Deputy Director General</p>
+                        <p><strong>Requirements:</strong></p>
+                        <ul>
+                            <li>3 years regular service as DDG, OR</li>
+                            <li>25 years regular Group 'A' service + 1 year as DDG</li>
+                        </ul>
+                    </div>
+
+                    <div class="promotion-step">
+                        <h4>Deputy Director General (SAG)</h4>
+                        <p><strong>Method:</strong> Promotion (Selection)</p>
+                        <p><strong>From:</strong> Director (Geology) / Superintending Geologist</p>
+                        <p><strong>Requirements:</strong></p>
+                        <ul>
+                            <li>8 years combined service as Director + Supdt. Geologist, OR</li>
+                            <li>17 years regular Group 'A' service + 4 years as Supdt. Geologist (including NFSG service)</li>
+                        </ul>
+                    </div>
+
+                    <div class="promotion-step">
+                        <h4>Director (Geology) - NFSG (JAG)</h4>
+                        <p><strong>Method:</strong> Non-Functional Selection Grade (Non-selection)</p>
+                        <p><strong>From:</strong> Superintending Geologist</p>
+                        <p><strong>Requirements:</strong></p>
+                        <ul>
+                            <li>Entered 14th year of service on 1st January</li>
+                            <li>Calculated from year following examination-based recruitment</li>
+                        </ul>
+                    </div>
+
+                    <div class="promotion-step">
+                        <h4>Superintending Geologist (JAG)</h4>
+                        <p><strong>Method:</strong> Promotion (Selection)</p>
+                        <p><strong>From:</strong> Senior Geologist</p>
+                        <p><strong>Requirements:</strong></p>
+                        <ul>
+                            <li>5 years regular service as Senior Geologist</li>
+                        </ul>
+                    </div>
+
+                    <div class="promotion-step">
+                        <h4>Senior Geologist (STS)</h4>
+                        <p><strong>Method:</strong> Promotion (Selection)</p>
+                        <p><strong>From:</strong> Geologist</p>
+                        <p><strong>Requirements:</strong></p>
+                        <ul>
+                            <li>4 years regular service as Geologist</li>
+                        </ul>
+                    </div>
+
+                    <div class="promotion-step" style="border-left-color: #28a745;">
+                        <h4>Geologist (JTS) - ENTRY LEVEL</h4>
+                        <p><strong>Method:</strong> Direct Recruitment (75%) + Promotion (25%)</p>
+                        <p><strong>From:</strong> UPSC Examination / Assistant Geologist Grade-I</p>
+                    </div>
+                </div>
+
+                <h3>🔑 Key Promotion Principles</h3>
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>Senior Advancement Rule</span>
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                When juniors with completed qualifying service are considered, seniors are also considered if they are not short by more than:
+                                <ul>
+                                    <li>Half of qualifying service, OR</li>
+                                    <li>2 years, whichever is less</li>
+                                </ul>
+                                <strong>Condition:</strong> Must have completed probation period
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>Non-Functional Upgradation (NFU)</span>
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <strong>Applicable to:</strong> Pay Band-3 and Pay Band-4 posts
+                                <p style="margin-top: 10px;">When an IAS officer is posted at Centre to a grade in PB-3/PB-4, Service members who are senior by 2+ years and not yet promoted to that grade receive the same grade on NFU basis from the IAS officer's posting date.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>Deemed Service Calculation</span>
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                Service rendered before 1st January 2006 (6th Pay Commission) is deemed as service in the corresponding revised grade pay/pay scale, except where multiple pre-revised scales merged into one grade with common grade pay.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="warning-box">
+                    <strong>⚠️ Important:</strong> Educational qualifications for promotion to JTS level are not applicable to feeder grade officers in position on the date of rule notification.
+                </div>
+            </div>
+
+            <!-- Examination Section -->
+            <div id="examination" class="section">
+                <h2>📚 Geologists' Examination Details</h2>
+
+                <div class="card">
+                    <h4>🎯 Examination Overview</h4>
+                    <ul>
+                        <li><strong>Conducted by:</strong> Union Public Service Commission (UPSC)</li>
+                        <li><strong>Type:</strong> Open Competitive Examination</li>
+                        <li><strong>For Post:</strong> Geologist (Junior Time Scale)</li>
+                        <li><strong>Advertisement:</strong> Published in Employment News, leading newspapers, and UPSC website</li>
+                    </ul>
+                </div>
+
+                <h3>📋 Examination Pattern</h3>
+                <div class="card">
+                    <h4>Structure</h4>
+                    <p>The examination consists of:</p>
+                    <ul>
+                        <li><strong>Written Examination:</strong> Multiple papers (pattern decided by UPSC)</li>
+                        <li><strong>Interview (Viva-Voce):</strong> For candidates meeting written exam standards</li>
+                        <li><strong>Final Merit:</strong> Based on aggregate marks in written + interview</li>
+                    </ul>
+
+                    <div class="info-box" style="margin-top: 15px;">
+                        <strong>📌 Qualifying Standards:</strong> Commission fixes minimum general standards for written exam. Candidates meeting these standards are called for viva-voce.
+                    </div>
+                </div>
+
+                <h3>🎓 Eligibility Criteria</h3>
+                <div class="card">
+                    <h4>1. Citizenship</h4>
+                    <p>Must be a citizen of India or belong to categories notified by Government</p>
+
+                    <h4 style="margin-top: 20px;">2. Age Limit</h4>
+                    <ul>
+                        <li><strong>Minimum:</strong> 21 years</li>
+                        <li><strong>Maximum:</strong> 32 years</li>
+                        <li><strong>Reference Date:</strong> 1st January of examination year</li>
+                    </ul>
+                    <div class="info-box" style="margin-top: 10px;">
+                        <strong>Age Proof:</strong> Matriculation Certificate or Secondary School Leaving Certificate
+                    </div>
+
+                    <h4 style="margin-top: 20px;">3. Educational Qualification</h4>
+                    <p><strong>Master's degree</strong> in specified geological disciplines from recognized University</p>
+                    <div class="warning-box" style="margin-top: 10px;">
+                        <strong>Provisional Admission:</strong> Candidates awaiting final year results may apply provisionally, subject to obtaining the degree.
+                    </div>
+                </div>
+
+                <h3>📝 Application Process</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h4>Step 1: Advertisement</h4>
+                        <p>UPSC publishes notification with examination details, number of vacancies, and application procedure</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Step 2: Application Submission</h4>
+                        <p>Apply in prescribed manner, form, and to designated office before deadline</p>
+                        <div class="info-box" style="margin-top: 10px;">
+                            <strong>Government Employees:</strong> Must submit undertaking that they've informed their Head of Office/Department
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Step 3: Fee Payment</h4>
+                        <p>Pay prescribed fee as per advertisement (exemptions available for certain categories)</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Step 4: Admission Card</h4>
+                        <p>UPSC issues admission card to eligible candidates. No card = No examination entry</p>
+                    </div>
+                </div>
+
+                <h3>🏆 Selection Process</h3>
+                <div class="card">
+                    <h4>Written Examination</h4>
+                    <ul>
+                        <li>Pattern, number of papers, and syllabus decided by UPSC</li>
+                        <li>Candidates meeting minimum standards called for viva-voce</li>
+                        <li>Relaxed standards may apply for SC/ST/Special categories if needed</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>Interview (Viva-Voce)</h4>
+                    <ul>
+                        <li>Conducted for candidates qualifying written exam</li>
+                        <li>Personality assessment and subject knowledge</li>
+                        <li>Marks added to written examination scores</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>Merit Lists</h4>
+                    <p><strong>1. General Merit List:</strong></p>
+                    <ul>
+                        <li>Prepared based on aggregate marks (written + interview)</li>
+                        <li>Includes General, SC, ST, and other categories</li>
+                        <li>Candidates recommended up to unreserved vacancies</li>
+                    </ul>
+
+                    <p style="margin-top: 15px;"><strong>2. Reserved Category Merit List:</strong></p>
+                    <ul>
+                        <li>Separate list for SC/ST/Special categories</li>
+                        <li>Excludes those already in general merit</li>
+                        <li>Recommendations up to reserved vacancies</li>
+                    </ul>
+
+                    <p style="margin-top: 15px;"><strong>3. Physically Handicapped (PH):</strong></p>
+                    <ul>
+                        <li>If suitable PH candidate not in general merit</li>
+                        <li>May recommend by relaxed standards</li>
+                        <li>Subject to fitness for service</li>
+                    </ul>
+
+                    <div class="info-box" style="margin-top: 15px;">
+                        <strong>Important:</strong> SC/ST/Special category candidates selected on general merit (without relaxation) are NOT adjusted against reserved vacancies.
+                    </div>
+                </div>
+
+                <h3>⚠️ Disqualifications</h3>
+                <div class="warning-box">
+                    <p>Candidates may be disqualified for:</p>
+                    <ul>
+                        <li>Obtaining support through improper means</li>
+                        <li>Impersonation</li>
+                        <li>Submitting fabricated/tampered documents</li>
+                        <li>False statements or suppression of material information</li>
+                        <li>Using unfair means in examination</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><strong>Consequences:</strong></p>
+                    <ul>
+                        <li>Criminal prosecution</li>
+                        <li>Permanent/specified period debarment from UPSC examinations</li>
+                        <li>Debarment from Government employment</li>
+                        <li>Disciplinary action if already in service</li>
+                    </ul>
+                </div>
+
+                <h3>✅ Post-Examination Requirements</h3>
+                <div class="card">
+                    <p>Success in examination does NOT guarantee appointment. Final appointment requires:</p>
+                    <ul>
+                        <li>✓ Medical fitness verification</li>
+                        <li>✓ Character verification</li>
+                        <li>✓ Antecedents verification</li>
+                        <li>✓ SC/ST/OBC certificate verification (if applicable)</li>
+                        <li>✓ Government satisfaction on suitability</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Service Conditions Section -->
+            <div id="service" class="section">
+                <h2>⚙️ Service Conditions</h2>
+
+                <h3>👤 Probation & Confirmation</h3>
+                <div class="card">
+                    <h4>Probation Period</h4>
+                    <ul>
+                        <li><strong>Duration:</strong> 2 years for both direct recruits and promotees to JTS</li>
+                        <li><strong>Extension:</strong> May be extended by Controlling Authority with written reasons</li>
+                        <li><strong>Decision Timeline:</strong> Within 8 weeks of probation expiry</li>
+                        <li><strong>Communication:</strong> Reasons must be communicated in writing within 8 weeks</li>
+                    </ul>
+
+                    <h4 style="margin-top: 20px;">Training Requirement</h4>
+                    <p>During probation, officers may be required to:</p>
+                    <ul>
+                        <li>Undergo orientation course at GSI Training Institute, Hyderabad</li>
+                        <li>Pass examination at end of orientation course</li>
+                    </ul>
+
+                    <h4 style="margin-top: 20px;">Outcomes</h4>
+                    <ul>
+                        <li><strong>If Fit:</strong> Confirmed in Junior Time Scale grade</li>
+                        <li><strong>If Unfit:</strong> Discharged or reverted to previous post</li>
+                    </ul>
+                </div>
+
+                <h3>🗺️ Service Liability</h3>
+                <div class="card">
+                    <h4>Geographical Posting</h4>
+                    <p>Officers are liable to serve:</p>
+                    <ul>
+                        <li>✓ Anywhere in India</li>
+                        <li>✓ Abroad for official duties</li>
+                        <li>✓ Field work on land</li>
+                        <li>✓ Offshore duties</li>
+                    </ul>
+                </div>
+
+                <h3>🔄 Deputation & Foreign Service</h3>
+                <div class="card">
+                    <h4>Deputation Eligibility</h4>
+                    <p>Officers may be sent on deputation to:</p>
+                    <ul>
+                        <li>Other Central Government Ministries/Departments</li>
+                        <li>State Governments</li>
+                        <li>Union Territory Administrations</li>
+                        <li>Autonomous bodies</li>
+                        <li>Public Sector Enterprises (Central/State)</li>
+                        <li>Foreign countries (with bilateral agreements)</li>
+                    </ul>
+
+                    <h4 style="margin-top: 20px;">Service Conditions on Deputation</h4>
+                    <ul>
+                        <li><strong>Standard:</strong> Not less than conditions available in parent Service</li>
+                        <li><strong>Protection:</strong> Conditions shall not be varied to disadvantage</li>
+                        <li><strong>Governed By:</strong> Central Government orders</li>
+                    </ul>
+                </div>
+
+                <h3>👥 Seniority Determination</h3>
+                <div class="card">
+                    <h4>For Officers Before Rule Commencement (2010)</h4>
+                    <p>Seniority governed by relative seniority immediately before rule commencement. If undetermined, based on previous applicable rules.</p>
+
+                    <h4 style="margin-top: 20px;">For Officers After Rule Commencement</h4>
+                    <p>Determined according to these rules.</p>
+
+                    <h4 style="margin-top: 20px;">Inter-se Seniority (Direct Recruits vs Promotees)</h4>
+                    <div class="info-box">
+                        <strong>Fixation Method:</strong> Pro-rata basis in ratio of 3:1<br>
+                        (3 Direct Recruits : 1 Promotee to Junior Time Scale)
+                    </div>
+
+                    <h4 style="margin-top: 20px;">Special Cases</h4>
+                    <p>For cases not covered by rules, Controlling Authority determines seniority in consultation with UPSC.</p>
+                </div>
+
+                <h3>🚫 Disqualifications</h3>
+                <div class="warning-box">
+                    <h4>Marriage-Related Disqualifications</h4>
+                    <p>Not eligible for appointment:</p>
+                    <ul>
+                        <li>Person who has contracted marriage with someone having a living spouse, OR</li>
+                        <li>Person having a living spouse who has contracted marriage with any person</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><strong>Exception:</strong> Government may exempt if marriage is permissible under applicable personal law and other grounds exist.</p>
+                </div>
+
+                <h3>📋 Other Service Conditions</h3>
+                <div class="card">
+                    <h4>Residuary Matters</h4>
+                    <p>For matters without specific provision in these rules, conditions are same as applicable to organized Group 'A' services of the Government.</p>
+
+                    <h4 style="margin-top: 20px;">Reservations & Concessions</h4>
+                    <p>Nothing affects reservation, age limit relaxation, and other concessions for:</p>
+                    <ul>
+                        <li>Scheduled Castes</li>
+                        <li>Scheduled Tribes</li>
+                        <li>Other special categories</li>
+                    </ul>
+                    <p style="margin-top: 10px;">As per Government orders issued from time to time.</p>
+
+                    <h4 style="margin-top: 20px;">Power to Relax</h4>
+                    <p>Government may relax any rule provision by order with:</p>
+                    <ul>
+                        <li>Reasons recorded in writing</li>
+                        <li>Consultation with UPSC</li>
+                        <li>For specific class/category of persons</li>
+                    </ul>
+                </div>
+
+                <h3>🏢 Requisition for Long-term Service</h3>
+                <div class="card">
+                    <p>If any entity desires to requisition an officer on long-term/permanent basis:</p>
+                    <ul>
+                        <li><strong>Entities:</strong> State/UT, Autonomous body, PSU (Central/State), Foreign country (with agreement)</li>
+                        <li><strong>Authority:</strong> Controlling Authority may provide in public interest</li>
+                        <li><strong>Basis:</strong> Deputation or absorption</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Committees Section -->
+            <div id="committees" class="section">
+                <h2>🏛️ Departmental Committees</h2>
+
+                <div class="info-box">
+                    <strong>Purpose:</strong> Committees consider promotion, confirmation, and Non-Functional Upgradation (NFU) for Service duty posts.
+                </div>
+
+                <h3>Types of Committees</h3>
+                <div class="stats-grid">
+                    <div class="stat-card" style="background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);">
+                        <div class="stat-label">Departmental Promotion Committee</div>
+                        <div style="margin-top: 10px; font-size: 0.9em;">For Promotion & Confirmation</div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, #4CAF50 0%, #388E3C 100%);">
+                        <div class="stat-label">Screening Committee</div>
+                        <div style="margin-top: 10px; font-size: 0.9em;">For Non-Functional Upgradation (NFU)</div>
+                    </div>
+                </div>
+
+                <h3>📊 Committee Composition by Grade</h3>
+
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>Additional Director General (HAG) - DPC for Promotion</span>
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Member</th>
+                                            <th>Role</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Chairman/Member, UPSC</td>
+                                            <td>Chairman</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Secretary/Special Secretary/Additional Secretary, Ministry of Mines</td>
+                                            <td>Member</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Director General, GSI</td>
+                                            <td>Member</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>Deputy Director General (SAG) - DPC for Promotion</span>
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Member</th>
+                                            <th>Role</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Chairman/Member, UPSC</td>
+                                            <td>Chairman</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Secretary/Special Secretary/Additional Secretary, Ministry of Mines</td>
+                                            <td>Member</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Director General/Additional Director General (Geology), GSI</td>
+                                            <td>Member</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>Director (Geology) - NFSG - Screening Committee for NFU</span>
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Member</th>
+                                            <th>Role</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Secretary, Ministry of Mines</td>
+                                            <td>Chairman</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Director General/Additional Director General (Geology), GSI</td>
+                                            <td>Member</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Deputy Director General (Geology), GSI</td>
+                                            <td>Member</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <div class="info-box" style="margin-top: 15px;">
+                                    <strong>Note:</strong> This is for Non-Functional Selection Grade, not regular promotion
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>Superintending Geologist (JAG) - DPC for Promotion</span>
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Member</th>
+                                            <th>Role</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Chairman/Member, UPSC</td>
+                                            <td>Chairman</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Joint Secretary, Ministry of Mines</td>
+                                            <td>Member</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Deputy Director General (Geology), GSI</td>
+                                            <td>Member</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>Senior Geologist (STS) - DPC for Promotion</span>
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Member</th>
+                                            <th>Role</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Director General/Additional Director General (Geology), GSI</td>
+                                            <td>Chairman</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Director, Ministry of Mines</td>
+                                            <td>Member</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Director (Geology), GSI</td>
+                                            <td>Member</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>Geologist (JTS) - Entry Level - DPC for Promotion & Confirmation</span>
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <h4>For Promotion:</h4>
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Member</th>
+                                            <th>Role</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Chairman/Member, UPSC</td>
+                                            <td>Chairman</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Joint Secretary, Ministry of Mines</td>
+                                            <td>Member</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Deputy Director General (Geology), GSI</td>
+                                            <td>Member</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+
+                                <h4 style="margin-top: 20px;">For Confirmation:</h4>
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Member</th>
+                                            <th>Role</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Director, Ministry of Mines</td>
+                                            <td>Chairman</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Director (Geology), GSI</td>
+                                            <td>Member</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Superintending Geologist, GSI</td>
+                                            <td>Member</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 30px;">📋 Committee Functions Summary</h3>
+                <div class="card">
+                    <h4>Departmental Promotion Committee (DPC)</h4>
+                    <ul>
+                        <li><strong>Purpose:</strong> Consider promotion or confirmation to duty posts</li>
+                        <li><strong>Authority:</strong> Makes recommendations to Controlling Authority</li>
+                        <li><strong>Selection Nature:</strong> Most promotions are "selection" based (merit-based evaluation)</li>
+                        <li><strong>Final Decision:</strong> Controlling Authority appoints based on DPC recommendations</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>Screening Committee</h4>
+                    <ul>
+                        <li><strong>Purpose:</strong> Consider Non-Functional Upgradation (NFU)</li>
+                        <li><strong>Applicable To:</strong> Pay Band-3 and Pay Band-4 posts only</li>
+                        <li><strong>NFU Trigger:</strong> When IAS officers are posted at Centre to PB-3/PB-4 grades</li>
+                        <li><strong>Eligibility:</strong> Service members senior to IAS officer by 2+ years who haven't been promoted to that grade</li>
+                        <li><strong>Final Decision:</strong> Controlling Authority grants NFU based on committee recommendations</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <strong>Key Distinction:</strong> DPC handles regular promotions through competitive selection, while Screening Committee handles non-competitive grade upgradations (NFU) based on seniority vis-à-vis IAS postings.
+                </div>
+
+                <h3 style="margin-top: 30px;">🔑 Committee Hierarchy Visualization</h3>
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin-top: 20px;">
+                    <h4 style="color: #667eea; text-align: center;">DPC Chairperson by Grade Level</h4>
+                    <div style="margin-top: 20px;">
+                        <div style="padding: 10px; background: white; margin-bottom: 10px; border-radius: 5px; border-left: 4px solid #667eea;">
+                            <strong>HAG & SAG:</strong> UPSC Chairman/Member
+                        </div>
+                        <div style="padding: 10px; background: white; margin-bottom: 10px; border-radius: 5px; border-left: 4px solid #764ba2;">
+                            <strong>JAG (Supdt. Geologist):</strong> UPSC Chairman/Member
+                        </div>
+                        <div style="padding: 10px; background: white; margin-bottom: 10px; border-radius: 5px; border-left: 4px solid #2196F3;">
+                            <strong>STS (Senior Geologist):</strong> Director General, GSI
+                        </div>
+                        <div style="padding: 10px; background: white; margin-bottom: 10px; border-radius: 5px; border-left: 4px solid #4CAF50;">
+                            <strong>JTS (Geologist) - Promotion:</strong> UPSC Chairman/Member
+                        </div>
+                        <div style="padding: 10px; background: white; border-radius: 5px; border-left: 4px solid #FFC107;">
+                            <strong>JTS (Geologist) - Confirmation:</strong> Director, Ministry of Mines
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab switching functionality
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+
+        // Accordion functionality
+        function toggleAccordion(header) {
+            const content = header.nextElementSibling;
+            const arrow = header.querySelector('.arrow');
+            
+            // Close all other accordions
+            const allContents = document.querySelectorAll('.accordion-content');
+            const allArrows = document.querySelectorAll('.accordion-header .arrow');
+            
+            allContents.forEach(c => {
+                if (c !== content) {
+                    c.classList.remove('active');
+                }
+            });
+            
+            allArrows.forEach(a => {
+                if (a !== arrow) {
+                    a.classList.remove('rotate');
+                }
+            });
+            
+            // Toggle current accordion
+            content.classList.toggle('active');
+            arrow.classList.toggle('rotate');
+        }
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const allText = document.querySelectorAll('.section');
+            
+            if (searchTerm.length < 3) {
+                // Remove all highlights if search is too short
+                allText.forEach(section => {
+                    section.innerHTML = section.innerHTML.replace(/<span class="highlight">(.*?)<\/span>/gi, '$1');
+                });
+                return;
+            }
+            
+            // Simple search highlighting
+            allText.forEach(section => {
+                let html = section.innerHTML;
+                // Remove previous highlights
+                html = html.replace(/<span class="highlight">(.*?)<\/span>/gi, '$1');
+                
+                if (searchTerm) {
+                    const regex = new RegExp(`(${searchTerm})`, 'gi');
+                    html = html.replace(regex, '<span class="highlight">$1</span>');
+                }
+                
+                section.innerHTML = html;
+            });
+        });
+
+        // Print functionality
+        function printSection() {
+            window.print();
+        }
+
+        // Initialize tooltips (if needed)
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('CGS Group A Rules Dashboard Loaded Successfully');
+        });
+    </script>
+</body>
+</html>
